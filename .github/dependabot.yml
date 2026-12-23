@@ -4,7 +4,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  # Not /firmware: Dependabot has no Rust toolchain for the ESP32-S3.
   - package-ecosystem: cargo
-    directories: [/core, /firmware]
+    directory: /core
     schedule:
       interval: monthly
