@@ -1,0 +1,11 @@
+target/
+.embuild/
+managed_components/
+.DS_Store
+.todolino.json
+# Wi-Fi access, meter keys and recorded telegrams never belong in the repository
+secrets.yaml
+captures/
+*.csv
+!firmware/partitions.csv
+*.log

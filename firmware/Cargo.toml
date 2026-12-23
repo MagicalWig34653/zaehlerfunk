@@ -1,0 +1,39 @@
+[package]
+name = "zaehlerfunk-firmware"
+version = "0.2.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+repository = "https://github.com/MagicalWig34653/zaehlerfunk"
+publish = false
+description = "wM-Bus receiver with web page, REST API and MQTT for the Heltec V4 pinout (ESP32-S3, SX1262)"
+
+[features]
+# Uses its own storage area, so tests on the board never touch the real settings.
+test-storage = []
+# Empties that test area at start.
+erase-test-storage = ["test-storage"]
+
+[dependencies]
+zaehlerfunk = { path = "../core" }
+anyhow = "1"
+embedded-hal = "1"
+esp-idf-svc = "0.54.2"
+log = "0.4"
+# Newer versions have no `flock` for this chip, which esp-idf-sys 0.39.0 needs to build.
+libc = "=0.2.191"
+
+[build-dependencies]
+embuild = { version = "0.33", features = ["espidf"] }
+flate2 = "1"
+
+[package.metadata.esp-idf-sys]
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults"]
+
+[[package.metadata.esp-idf-sys.extra_components]]
+remote_component = { name = "espressif/mdns", version = "1.8" }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+overflow-checks = true

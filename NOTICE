@@ -1,0 +1,15 @@
+Zählerfunk
+Copyright (C) 2026 MagicalWig34653
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License, version 3, as published by the
+Free Software Foundation. The full text is in LICENSE.
+
+Exception: firmware/src/sx1262.rs
+  Its radio settings follow the SX1262 driver of
+  https://github.com/Kustonium/esphome-wmbus-bridge-rawonly (release 1.39),
+  which is distributed under GPL-3.0-or-later. That project was inspired by
+  SzczepanLeon/esphome-components and wmbusmeters.
+  This file is therefore available under GPL-3.0-or-later. Section 13 of both
+  licenses allows combining it with the rest of this program.
+  GPL text: https://www.gnu.org/licenses/gpl-3.0.txt

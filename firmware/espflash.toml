@@ -1,0 +1,3 @@
+# The board uses this layout; the default one would hide the stored settings.
+[idf_format_args]
+partition_table = "partitions.csv"
