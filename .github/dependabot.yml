@@ -1,11 +1,8 @@
+# No cargo here: core and firmware share dependencies, but Dependabot cannot update the lock file of the
+# firmware, because it has no Rust toolchain for the ESP32-S3. Security alerts cover both parts.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: monthly
-  # Not /firmware: Dependabot has no Rust toolchain for the ESP32-S3.
-  - package-ecosystem: cargo
-    directory: /core
     schedule:
       interval: monthly
