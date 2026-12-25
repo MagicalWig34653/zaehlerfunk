@@ -232,3 +232,83 @@ test("9: placeholders in the shape of the content while loading", async ({ page 
   await expect(meterRow(page, "99999901")).toBeVisible();
   await expect(page.locator(".skeleton:visible")).toHaveCount(0);
 });
+
+// The control that had the focus disappears or gets disabled; the focus has to move on, not vanish.
+test("10: focus stays after entering a key with Enter", async ({ page }) => {
+  await openView(page, "99999902");
+  await page.getByRole("textbox", { name: "Schlüssel" }).fill(KEY);
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main").getByRole("button", { name: "Schlüssel entfernen" })).toBeFocused();
+});
+
+test("10: focus stays after the bulk entry", async ({ page }) => {
+  await openView(page, "bulk");
+  await bulkField(page).fill(`99999902 ${KEY}`);
+  await page.getByRole("button", { name: "Übernehmen" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toContainText("1 Schlüssel gespeichert.");
+  await expect(bulkField(page)).toBeFocused();
+});
+
+test("10: focus stays after a successful retry", async ({ page }) => {
+  let broken = true;
+  await page.route("**/api/mqtt", (route) => (broken ? route.abort() : route.continue()));
+  await openView(page, "settings");
+  const retry = page.getByRole("button", { name: "Erneut versuchen" });
+  await retry.focus();
+  broken = false;
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Meine Zähler an Home Assistant senden")).toBeFocused();
+});
+
+test("6: a number with two different keys and lines without digits are named", async ({ page }) => {
+  await openView(page, "bulk");
+  const other = "F".repeat(32);
+  await bulkField(page).fill(`Zählernummer;Schlüssel\n99999902 ${KEY}\nKeller links\n99999902 ${other}`);
+  const main = page.locator("main");
+  await expect(main).toContainText("99999902 steht mit verschiedenen Schlüsseln in der Liste. Es gilt der letzte.");
+  await expect(main).toContainText("Zeile 3: Keller links");
+  await expect(main).not.toContainText("Zeile 1:");
+  await page.getByRole("button", { name: "Übernehmen" }).click();
+  await expect(bulkField(page)).toHaveValue("Keller links");
+});
+
+test.describe("after reload", () => {
+  test.use({ seed: "many", viewport: phone });
+  test("8: the list keeps its place across a reload", async ({ page }) => {
+    await signIn(page);
+    const row = page.locator("#list .row").nth(30);
+    await row.scrollIntoViewIfNeeded();
+    const place = await page.evaluate(() => scrollY);
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(place);
+    await row.evaluate((n) => n.click());
+    await page.reload();
+    await page.getByRole("button", { name: "‹ Alle Zähler" }).click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(place);
+  });
+});
+
+test("3: the reading is not broken inside the number on a very narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 195, height: 700 });
+  await openView(page, "99999901");
+  const lines = await page.locator(".big").evaluate((n) => {
+    const range = document.createRange();
+    range.setStart(n.firstChild, 0);
+    range.setEnd(n.firstChild, n.textContent.indexOf(" "));
+    return range.getClientRects().length;
+  });
+  expect(lines).toBe(1);
+});
+
+test("9: the list placeholders are apart from each other", async ({ page }) => {
+  await page.route("**/api/meters", () => {});
+  await signIn(page);
+  const [a, b] = await page.locator("#list .skeleton").evaluateAll((all) => all.slice(1, 3).map((n) => n.getBoundingClientRect().toJSON()));
+  expect(b.top - a.bottom).toBeGreaterThanOrEqual(8);
+});
+
+test("1: the forgotten password hint says where the manual is", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#gate")).toContainText("github.com/MagicalWig34653/zaehlerfunk");
+});

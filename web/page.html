@@ -35,7 +35,7 @@ nav h3{margin:18px 10px 6px;color:var(--soft);font-size:.9rem}nav h3:first-child
 .row small{display:block;overflow-wrap:anywhere;color:var(--soft);font-size:.88rem}
 .row svg.kind{width:24px;height:24px;color:var(--accent)}
 .bars{display:flex;gap:2px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--line);border-radius:1px}.bars i.on{background:var(--soft)}
-.big{font-size:2.6rem;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.big{font-size:min(2.6rem,11vw);overflow-wrap:normal;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
 dl{margin:0}dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0 0 0 auto;text-align:right;font-variant-numeric:tabular-nums}
 .line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.line input{flex:1 1 230px;width:auto;min-width:0}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
@@ -43,7 +43,7 @@ dl{margin:0}dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 .back{display:none}
 button.danger{color:var(--bad);border-color:var(--bad);font-weight:600}
 dialog{width:min(400px,calc(100vw - 24px));border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--text)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog>*+*{margin-top:14px}
-.skeleton{display:block;border-radius:8px;background:var(--line);height:20px}.skeleton.tall{height:56px}.skeleton.short{width:55%}
+.skeleton{display:block;border-radius:8px;background:var(--line);height:20px}.skeleton.tall{height:56px}.skeleton.short{width:55%}#list .skeleton{margin:0 10px 8px}
 @media(min-width:761px){nav{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow:auto}}
 @media(max-width:760px){.shell{display:block}nav{padding:16px 10px}main{padding:12px}.detail nav{display:none}.shell:not(.detail) main{display:none}.back{display:inline-block;margin-bottom:12px}header{padding:8px 12px}header button{padding:0 12px}.two{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -81,9 +81,10 @@ const strength=r=>r>-60?["sehr gut",4]:r>-75?["gut",3]:r>-88?["mittel",2]:["schw
 const kindOf=m=>m.count?m.kind:"Zähler";
 const titleOf=m=>m.name||kindOf(m);
 function bars(r){const[t,n]=strength(r),b=el("span",{class:"bars",title:`Empfang ${t}`,role:"img","aria-label":`Empfang ${t}`});for(let i=1;i<5;i++){const x=el("i",{class:i<=n?"on":""});x.style.height=i*4+"px";b.append(x)}return b}
-const FORGOT="Passwort vergessen? Es lässt sich nicht zurückholen. Dann muss das Gerät mit einem USB-Kabel am Computer zurückgesetzt werden; alle Schlüssel und Einstellungen gehen dabei verloren. Wie das geht, steht in der englischen Anleitung zu Zählerfunk unter „Forgot the password?“.";
-let meters=[],loaded=false,view=null,timer=0,listScroll=0,update=()=>{};
+const FORGOT="Passwort vergessen? Es lässt sich nicht zurückholen. Dann muss das Gerät mit einem USB-Kabel am Computer zurückgesetzt werden; alle Schlüssel und Einstellungen gehen dabei verloren. Wie das geht, steht in der englischen Anleitung auf github.com/MagicalWig34653/zaehlerfunk unter „Forgot the password?“.";
+let meters=[],loaded=false,view=null,timer=0,listScroll=Number(sessionStorage.getItem("listScroll"))||0,update=()=>{};
 history.scrollRestoration="manual";
+addEventListener("pagehide",()=>sessionStorage.setItem("listScroll",view==="empty"?scrollY:listScroll));
 const skeleton=(...kinds)=>kinds.map(k=>el("span",{class:"skeleton "+k,"aria-hidden":"true"}));
 
 async function api(path,body){
@@ -174,7 +175,7 @@ function detail(id){
  const confirmRemove=el("button",{type:"button",class:"danger",textContent:"Schlüssel entfernen",onclick:async()=>{if(performance.now()-asked<600)return;ask.close();remove.focus();await save(remove,keyNote,{key:""},"Schlüssel entfernt.");if(remove.hidden)key.focus()}});
  const ask=el("dialog",{"aria-label":"Schlüssel entfernen?"},el("h3",{textContent:"Schlüssel entfernen?"}),el("p",{textContent:"Die Werte dieses Zählers werden dann nicht mehr angezeigt und nicht mehr an Home Assistant gesendet. Der Schlüssel lässt sich nicht wieder anzeigen, du müsstest ihn neu eintragen."}),el("div",{class:"line"},cancel,confirmRemove));
  remove.onclick=()=>{asked=performance.now();ask.showModal()};
- const keyForm=el("form",{class:"line",onsubmit:async e=>{e.preventDefault();const k=key.value.replace(/[\s:-]/g,"").toUpperCase();if(!/^[0-9A-F]{32}$/.test(k)){keyNote.className="bad";keyNote.hidden=false;keyNote.textContent=/[^0-9A-F]/.test(k)?"Erlaubt sind nur 0–9 und A–F.":`Das sind ${k.length} von 32 Zeichen.`;return}if(await save(keyButton,keyNote,{key:k},"")){key.value="";own.checked=true;if(keyForm.hidden&&document.activeElement===document.body)remove.focus()}}},key,keyButton,el("p",{class:"soft",textContent:"Mit dem Schlüssel gilt der Zähler als deiner und wird an Home Assistant gesendet, wenn das eingeschaltet ist."}));
+ const keyForm=el("form",{class:"line",onsubmit:async e=>{e.preventDefault();const k=key.value.replace(/[\s:-]/g,"").toUpperCase();if(!/^[0-9A-F]{32}$/.test(k)){keyNote.className="bad";keyNote.hidden=false;keyNote.textContent=/[^0-9A-F]/.test(k)?"Erlaubt sind nur 0–9 und A–F.":`Das sind ${k.length} von 32 Zeichen.`;return}if(await save(keyButton,keyNote,{key:k},"")){key.value="";own.checked=true;if(keyForm.hidden&&[document.body,key,keyButton].includes(document.activeElement))remove.focus()}}},key,keyButton,el("p",{class:"soft",textContent:"Mit dem Schlüssel gilt der Zähler als deiner und wird an Home Assistant gesendet, wenn das eingeschaltet ist."}));
  update=()=>{m=find();if(!m)return;
   title.textContent=titleOf(m);info.textContent=[kindOf(m),m.maker,"Nr. "+m.id].filter(Boolean).join(" · ");
   heard.textContent=m.count?`Zuletzt gehört ${ago(m.age)}, Empfang ${strength(m.signal)[0]}`:"Seit dem Einschalten noch nicht gehört";
@@ -186,26 +187,27 @@ function detail(id){
  update();
  return[el("section",{class:"card"},el("div",{},title,info,heard),el("div",{},el("label",{class:"check"},own,"Das ist mein Zähler"),el("p",{class:"soft",textContent:"Nur deine eigenen Zähler gehen an Home Assistant."}),ownNote)),values,el("section",{class:"card"},el("h3",{textContent:"Schlüssel"}),keyState,keyForm,el("div",{},remove),keyNote,ask),el("section",{class:"card"},nameForm)]}
 
-// Lines with a digit that give no number and key are reported; headings and blank lines are not.
-function parseList(text){const found={},lines=[],unread=[];text.split(/\r?\n/).forEach((line,i)=>{const k=line.match(/(?:^|[^0-9a-f])([0-9a-f]{32})(?![0-9a-f])/i)||line.match(/(?:^|[^0-9a-f])([0-9a-f]{2}(?:[ :-][0-9a-f]{2}){15})(?![ :-]?[0-9a-f])/i),n=k&&line.replace(k[1]," ").match(/\d{8,}/);if(n){const id=n[0].slice(-8);found[id]=k[1].replace(/[ :-]/g,"").toUpperCase();lines.push({id,line})}else if(/\d/.test(line))unread.push({number:i+1,line})});return{found,lines,unread}}
+// Every line that gives no number and key is reported, except blank lines and a column heading.
+function parseList(text){const found={},lines=[],unread=[],clashes=new Set();text.split(/\r?\n/).forEach((line,i)=>{const k=line.match(/(?:^|[^0-9a-f])([0-9a-f]{32})(?![0-9a-f])/i)||line.match(/(?:^|[^0-9a-f])([0-9a-f]{2}(?:[ :-][0-9a-f]{2}){15})(?![ :-]?[0-9a-f])/i),n=k&&line.replace(k[1]," ").match(/\d{8,}/);if(n){const id=n[0].slice(-8),key=k[1].replace(/[ :-]/g,"").toUpperCase();if(found[id]&&found[id]!==key)clashes.add(id);found[id]=key;lines.push({id,index:i})}else if(line.trim()&&(/\d/.test(line)||!/schl(ü|ue)ssel|nummer|key|aes/i.test(line)))unread.push({number:i+1,line})});return{found,lines,unread,clashes:[...clashes]}}
 function bulk(){
- const text=el("textarea",{spellcheck:false,autocomplete:"off","aria-label":"Liste der Schlüssel"}),count=el("p",{class:"soft",role:"status"}),problems=el("div",{class:"bad",hidden:true}),replace=el("p",{class:"bad",hidden:true}),n=note(),b=el("button",{class:"main"}),file=el("input",{type:"file",accept:".csv,.txt",hidden:true});
- const check=()=>{const{found,unread}=parseList(text.value),ids=Object.keys(found),known=ids.filter(id=>meters.some(m=>m.id===id&&m.key!=="none"));
+ const text=el("textarea",{spellcheck:false,autocomplete:"off","aria-label":"Liste der Schlüssel"}),count=el("p",{class:"soft",role:"status"}),problems=el("div",{class:"bad",hidden:true}),replace=el("p",{class:"bad",hidden:true}),twice=el("p",{class:"bad",hidden:true}),n=note(),b=el("button",{class:"main"}),file=el("input",{type:"file",accept:".csv,.txt",hidden:true});
+ const check=()=>{const{found,unread,clashes}=parseList(text.value),ids=Object.keys(found),known=ids.filter(id=>meters.some(m=>m.id===id&&m.key!=="none"));
   count.textContent=ids.length?`${ids.length} Zähler erkannt`:"Noch nichts erkannt";b.disabled=!ids.length;
   problems.hidden=!unread.length;problems.replaceChildren(el("p",{textContent:"Nicht erkannt. Jede Zeile braucht eine Zählernummer und einen Schlüssel mit 32 Zeichen:"}),...unread.map(u=>el("p",{class:"mono",textContent:`Zeile ${u.number}: ${u.line}`})));
   replace.hidden=!known.length;replace.textContent=`Für ${known.join(", ")} ist schon ein Schlüssel gespeichert. Er wird ersetzt.`;
+  twice.hidden=!clashes.length;twice.textContent=`${clashes.join(", ")} steht mit verschiedenen Schlüsseln in der Liste. Es gilt der letzte.`;
   b.textContent=known.length?"Ersetzen und übernehmen":"Übernehmen"};
  text.oninput=()=>{n.hidden=true;check()};check();
  file.onchange=async()=>{if(file.files[0]){text.value=await file.files[0].text();n.hidden=true;check()}};
  b.onclick=async()=>{const{found,lines,unread}=parseList(text.value),all=Object.entries(found),saved=new Set(),entered=text.value.split(/\r?\n/);
   const ok=await busy(b,n,async()=>{for(const[id,key]of all){await api("meters/"+id,{key});saved.add(id)}},"");
   // What was not taken over stays in the field.
-  const done=new Set(lines.filter(l=>saved.has(l.id)).map(l=>l.line));
-  text.value=saved.size?entered.filter(line=>/\d/.test(line)&&!done.has(line)).join("\n"):text.value;
+  const keep=new Set([...unread.map(u=>u.number-1),...lines.filter(l=>!saved.has(l.id)).map(l=>l.index)]);
+  text.value=saved.size?entered.filter((_,i)=>keep.has(i)).join("\n"):text.value;
   const summary=`${saved.size} Schlüssel gespeichert.`+(unread.length?" Die nicht erkannten Zeilen stehen noch im Feld.":"");
   if(ok){n.className="good";n.textContent=summary}else if(saved.size)n.textContent=`${summary} Danach: ${n.textContent} Der Rest steht noch im Feld.`;
-  n.hidden=false;file.value="";await refresh();check();if(document.activeElement===document.body)text.focus({preventScroll:true})};
- return[el("section",{class:"card"},el("h2",{textContent:"Mehrere Schlüssel eintragen"}),el("p",{class:"soft",textContent:"Eine Zeile je Zähler, mit Zählernummer und Schlüssel. Du kannst auch die Datei vom Messdienst wählen."}),el("p",{textContent:"Jeder Zähler mit Schlüssel gilt danach als deiner und wird an Home Assistant gesendet, wenn das eingeschaltet ist. Trag nur eigene Zähler ein."}),text,count,problems,replace,el("div",{class:"line"},b,el("button",{textContent:"Datei wählen",onclick:()=>file.click()}),file),n)]}
+  n.hidden=false;file.value="";await refresh();check();if(document.activeElement===document.body||(document.activeElement===b&&b.disabled))text.focus({preventScroll:true})};
+ return[el("section",{class:"card"},el("h2",{textContent:"Mehrere Schlüssel eintragen"}),el("p",{class:"soft",textContent:"Eine Zeile je Zähler, mit Zählernummer und Schlüssel. Du kannst auch die Datei vom Messdienst wählen."}),el("p",{textContent:"Jeder Zähler mit Schlüssel gilt danach als deiner und wird an Home Assistant gesendet, wenn das eingeschaltet ist. Trag nur eigene Zähler ein."}),text,count,problems,twice,replace,el("div",{class:"line"},b,el("button",{textContent:"Datei wählen",onclick:()=>file.click()}),file),n)]}
 
 function settings(){
  // Loading and error messages sit outside the form, which only shows once the settings are there.
@@ -216,9 +218,9 @@ function settings(){
  const show=()=>{rest.hidden=!on.checked;caBox.hidden=!tls.checked};on.onchange=show;tls.onchange=()=>{if(port.value==="8883"&&!tls.checked)port.value=1883;else if(port.value==="1883"&&tls.checked)port.value=8883;show()};
  const status=d=>{state.textContent=!d.enabled?"Ausgeschaltet":d.connected?"Verbunden":d.problem||"Verbindung wird aufgebaut …";state.className=!d.enabled?"soft":d.connected?"good":d.problem?"bad":"soft"};
  let filled=false;
- const load=async()=>{try{const d=await api("mqtt");status(d);placeholder.hidden=retry.hidden=true;pass.placeholder=d.has_password?"Gespeichert. Leer lassen, um es zu behalten":"";if(!filled){filled=true;on.checked=d.enabled;tls.checked=d.tls;host.value=d.host;port.value=d.port;user.value=d.user;ca.value=d.ca;show();form.hidden=false}}
+ const load=async()=>{try{const d=await api("mqtt");status(d);placeholder.hidden=retry.hidden=true;pass.placeholder=d.has_password?"Gespeichert. Leer lassen, um es zu behalten":"";if(!filled){filled=true;on.checked=d.enabled;tls.checked=d.tls;host.value=d.host;port.value=d.port;user.value=d.user;ca.value=d.ca;show();form.hidden=false;if(document.activeElement===retry)on.focus()}}
   catch(e){placeholder.hidden=true;state.textContent=(filled?"":"Die Einstellungen konnten nicht geladen werden. ")+e.message;state.className="bad";retry.hidden=filled}};
- retry.onclick=()=>busy(retry,note(),load,"");
+ retry.onclick=async()=>{const held=document.activeElement===retry;await busy(retry,note(),load,"");if(held&&filled&&[document.body,retry].includes(document.activeElement))on.focus()};
  form.onsubmit=async e=>{e.preventDefault();const d={enabled:on.checked,tls:tls.checked,host:host.value.trim(),port:Number(port.value),user:user.value.trim(),ca:ca.value.trim()};if(pass.value)d.password=pass.value;if(await busy(b,n,()=>api("mqtt",d),"Gespeichert.")){pass.value="";load()}};
  form.append(el("label",{class:"check"},on,"Meine Zähler an Home Assistant senden"),rest,el("div",{},b),n);
  const old=el("input",{type:"password",autocomplete:"current-password",required:true}),fresh=el("input",{type:"password",autocomplete:"new-password",required:true,minLength:8}),again=el("input",{type:"password",autocomplete:"new-password",required:true}),pn=note(),pb=el("button",{textContent:"Passwort ändern"});
