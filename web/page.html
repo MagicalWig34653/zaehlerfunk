@@ -9,41 +9,49 @@
 @media(prefers-color-scheme:dark){:root{--bg:#12181d;--card:#1b232a;--text:#e8edf1;--soft:#9fadb9;--line:#2d3841;--accent:#5cc0de;--on:#08222c;--pick:#1f3a45;--good:#6fcf97;--bad:#ff8a80}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{line-height:1.25;margin:0}h1{font-size:1.25rem}h2{font-size:1.5rem}h3{font-size:1.05rem}
-p{margin:0}.soft{color:var(--soft)}.bad{color:var(--bad)}.good{color:var(--good)}
+h1,h2,h3{line-height:1.25;margin:0;overflow-wrap:anywhere}h1{font-size:1.25rem}h2{font-size:1.5rem}h3{font-size:1.05rem}
+p{margin:0}p,dt,dd{overflow-wrap:anywhere}.soft{color:var(--soft)}.bad{color:var(--bad)}.good{color:var(--good)}
 button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
 button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 input:not([type=checkbox]),textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+::placeholder{color:var(--soft);opacity:1}input.mono::placeholder{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 textarea{min-height:130px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none;margin:0}
 label{display:block}label>span{display:block;font-weight:600;margin-bottom:4px}
 label.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-header{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
-header h1{flex:1}
+header{display:flex;align-items:center;gap:12px;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;flex-wrap:wrap}
+header h1{flex:1 0 auto;max-width:100%}
 .gate{max-width:400px;margin:12vh auto 0;padding:0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:16px}
 .shell{display:grid;grid-template-columns:320px minmax(0,1fr);max-width:1180px;margin:0 auto}
 nav{padding:20px 0 20px 20px}main{padding:20px;min-width:0}
 nav h3{margin:18px 10px 6px;color:var(--soft);font-size:.9rem}nav h3:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border-color:transparent;background:none;padding:8px 10px;margin-bottom:2px}
 .row[aria-current=true]{background:var(--pick)}
-.row b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row small{display:block;color:var(--soft);font-size:.88rem}
+.row b{display:block;font-weight:600;overflow-wrap:anywhere}
+.row small{display:block;overflow-wrap:anywhere;color:var(--soft);font-size:.88rem}
 .row svg.kind{width:24px;height:24px;color:var(--accent)}
 .bars{display:flex;gap:2px;align-items:flex-end;height:16px}.bars i{width:4px;background:var(--line);border-radius:1px}.bars i.on{background:var(--soft)}
-.big{font-size:2.6rem;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
-dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.line input{flex:1 1 230px;width:auto}
-.two{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.big{font-size:min(2.6rem,11vw);overflow-wrap:normal;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+dl{margin:0}dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0 0 0 auto;text-align:right;font-variant-numeric:tabular-nums}
+.line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.line input{flex:1 1 230px;width:auto;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
 .mono{font-family:ui-monospace,Menlo,monospace}
 .back{display:none}
-@media(max-width:760px){.shell{display:block}nav{padding:16px 10px}main{padding:12px}.detail nav{display:none}.shell:not(.detail) main{display:none}.back{display:inline-block;margin-bottom:12px}header{padding:8px 12px}header button{padding:0 12px}.two{grid-template-columns:1fr}}
+button.danger{color:var(--bad);border-color:var(--bad);font-weight:600}
+dialog{width:min(400px,calc(100vw - 24px));border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card);color:var(--text)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog>*+*{margin-top:14px}
+.skeleton{display:block;border-radius:8px;background:var(--line);height:20px}.skeleton.tall{height:56px}.skeleton.short{width:55%}#list .skeleton{margin:0 10px 8px}
+@media(min-width:761px){nav{position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow:auto}}
+@media(max-width:760px){.shell{display:block}nav{padding:16px 10px}main{padding:12px}.detail nav{display:none}.shell:not(.detail) main{display:none}.back{display:inline-block;margin-bottom:12px}header{padding:8px 12px}header button{padding:0 12px}.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<section class="gate" id="boot" aria-label="Wird geladen">
+ <div class="card"><h1>Zählerfunk</h1><span class="skeleton"></span><span class="skeleton short"></span><span class="skeleton tall"></span></div>
+</section>
 <section class="gate" id="gate" hidden>
  <form class="card" id="gateForm">
   <h2 id="gateTitle"></h2><p class="soft" id="gateText"></p>
@@ -52,6 +60,7 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9
   <label id="gateRepeatBox"><span>Passwort wiederholen</span><input type="password" id="gateRepeat" autocomplete="new-password"></label>
   <p class="bad" id="gateError" role="alert" hidden></p>
   <button class="main" id="gateButton"></button>
+  <p class="soft" id="gateForgot"></p>
  </form>
 </section>
 <div id="app" hidden>
@@ -72,7 +81,11 @@ const strength=r=>r>-60?["sehr gut",4]:r>-75?["gut",3]:r>-88?["mittel",2]:["schw
 const kindOf=m=>m.count?m.kind:"Zähler";
 const titleOf=m=>m.name||kindOf(m);
 function bars(r){const[t,n]=strength(r),b=el("span",{class:"bars",title:`Empfang ${t}`,role:"img","aria-label":`Empfang ${t}`});for(let i=1;i<5;i++){const x=el("i",{class:i<=n?"on":""});x.style.height=i*4+"px";b.append(x)}return b}
-let meters=[],view=null,timer=0,update=()=>{};
+const FORGOT="Passwort vergessen? Es lässt sich nicht zurückholen. Dann muss das Gerät mit einem USB-Kabel am Computer zurückgesetzt werden; alle Schlüssel und Einstellungen gehen dabei verloren. Wie das geht, steht in der englischen Anleitung auf github.com/MagicalWig34653/zaehlerfunk unter „Forgot the password?“.";
+let meters=[],loaded=false,view=null,timer=0,listScroll=Number(sessionStorage.getItem("listScroll"))||0,update=()=>{};
+history.scrollRestoration="manual";
+addEventListener("pagehide",()=>sessionStorage.setItem("listScroll",view==="empty"?scrollY:listScroll));
+const skeleton=(...kinds)=>kinds.map(k=>el("span",{class:"skeleton "+k,"aria-hidden":"true"}));
 
 async function api(path,body){
  let r;try{r=await fetch("/api/"+path,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{})}catch{throw Error("Der Empfänger antwortet nicht. Ist er eingeschaltet und im WLAN?")}
@@ -83,47 +96,72 @@ async function api(path,body){
 
 async function start(){
  clearTimeout(timer);let s;
- try{s=await api("session")}catch(e){$("gate").hidden=false;$("app").hidden=true;gate(false,e.message);return}
- $("app").hidden=!s.login;$("gate").hidden=s.login;
- if(s.login){view=null;$("shell").className="shell";await refresh();return}
+ try{s=await api("session")}catch(e){$("boot").hidden=true;$("gate").hidden=false;$("app").hidden=true;gate(false,e.message);return}
+ $("boot").hidden=true;$("app").hidden=!s.login;$("gate").hidden=s.login;
+ if(s.login){view=null;loaded=false;$("shell").className="shell";$("list").replaceChildren(...skeleton("short","tall","tall","tall"));$("main").replaceChildren(el("div",{class:"card",role:"status","aria-label":"Wird geladen"},...skeleton("short","tall","")));await refresh();return}
  gate(s.setup)}
 function gate(setup,error){
  $("gateForm").dataset.setup=setup?"1":"";
  $("gateTitle").textContent=setup?"Passwort festlegen":"Anmelden";
  $("gateText").textContent=setup?"Damit schützt du deine Zählerwerte und Schlüssel. Mindestens 8 Zeichen.":"Zählerfunk zeigt, welche Zähler der Empfänger hört.";
+ $("gateForgot").textContent=setup?"Merk dir das Passwort gut. "+FORGOT:FORGOT;
  $("gateRepeatBox").hidden=!setup;$("gateButton").textContent=setup?"Festlegen":"Anmelden";
  $("gatePassword").autocomplete=setup?"new-password":"current-password";$("gatePassword").value=$("gateRepeat").value="";
  $("gateError").hidden=!error;$("gateError").textContent=error||"";if(!error)$("gatePassword").focus()}
 $("gateForm").onsubmit=async e=>{e.preventDefault();const setup=!!$("gateForm").dataset.setup,p=$("gatePassword").value,err=t=>{$("gateError").textContent=t;$("gateError").hidden=false};
  if(setup&&p!==$("gateRepeat").value)return err("Die beiden Passwörter sind verschieden.");
  $("gateButton").disabled=true;try{await api(setup?"setup":"login",{password:p});await start()}catch(x){err(x.message)}finally{$("gateButton").disabled=false}};
-$("logout").onclick=async()=>{try{await api("logout",{all:false})}catch{}start()};
-$("openSettings").onclick=()=>open("settings");
+$("logout").onclick=async()=>{try{await api("logout",{all:false})}catch{}history.replaceState(null,"",location.pathname);listScroll=0;start()};
+$("openSettings").onclick=()=>go("settings");
 
 async function refresh(){
  clearTimeout(timer);
- try{meters=(await api("meters")).meters;$("offline").hidden=true}catch{if($("app").hidden)return;$("offline").hidden=false}
+ let first=false;
+ try{meters=(await api("meters")).meters;$("offline").hidden=true;first=!loaded;loaded=true}catch{if($("app").hidden)return;$("offline").hidden=false}
  meters.sort((a,b)=>b.own-a.own||(a.own?titleOf(a).localeCompare(titleOf(b),"de")||a.id.localeCompare(b.id):(b.signal??-200)-(a.signal??-200)||a.id.localeCompare(b.id)));
- drawList();if(!view)open(meters.length&&innerWidth>760?meters[0].id:"empty",true);else update();
+ if(first&&!view)route();else{drawList();update()}
  timer=setTimeout(refresh,5000)}
 function drawList(){
+ if(!loaded)return;
  const focus=document.activeElement?.dataset?.id;
- const row=m=>{const b=el("button",{class:"row",onclick:()=>open(m.id),"aria-current":String(view===m.id)},icon(kindOf(m)),el("span",{},el("b",{textContent:titleOf(m)}),el("small",{textContent:m.id+(m.key==="wrong"?" · Schlüssel passt nicht":m.values?.total!=null?` · ${num(m.values.total)} ${m.values.unit}`:"")})),m.signal!=null?bars(m.signal):null);b.dataset.id=m.id;return b};
+ const row=m=>{const b=el("button",{class:"row",onclick:()=>go(m.id),"aria-current":String(view===m.id)},icon(kindOf(m)),el("span",{},el("b",{textContent:titleOf(m)}),el("small",{textContent:m.id+(m.key==="wrong"?" · Schlüssel passt nicht":m.values?.total!=null?` · ${num(m.values.total)} ${m.values.unit}`:"")})),m.signal!=null?bars(m.signal):null);b.dataset.id=m.id;return b};
  const own=meters.filter(m=>m.own),other=meters.filter(m=>!m.own),kids=[];
  if(own.length)kids.push(el("h3",{textContent:"Meine Zähler"}),...own.map(row));
  kids.push(el("h3",{textContent:"Andere Geräte"}),...(other.length?other.map(row):[el("p",{class:"soft",textContent:"Noch keine gehört. Das dauert meist ein bis zwei Minuten.",style:"padding:0 10px"})]));
- const bulk=el("button",{textContent:"Mehrere Schlüssel eintragen",onclick:()=>open("bulk"),style:"margin:18px 10px 0"});kids.push(bulk);
- $("list").replaceChildren(...kids);if(focus)$("list").querySelector(`[data-id="${focus}"]`)?.focus()}
-function open(what,quiet){
+ const bulk=el("button",{textContent:"Mehrere Schlüssel eintragen",onclick:()=>go("bulk"),style:"margin:18px 10px 0"});bulk.dataset.id="bulk";kids.push(bulk);
+ $("list").replaceChildren(...kids);if(focus)$("list").querySelector(`[data-id="${focus}"]`)?.focus({preventScroll:true})}
+// The address names the view, so the back button and reloading keep it: "" is the list.
+const fromAddress=()=>{const h=location.hash.slice(1);return/^([0-9A-F]{8}|settings|bulk)$/.test(h)?h:"empty"};
+function route(){
+ let what=fromAddress();
+ if(what==="empty"&&meters.length&&innerWidth>760){what=meters[0].id;history.replaceState(history.state,"","#"+what)}
+ show(what)}
+function go(what){
+ if(what!==view){
+  if(view==="empty")listScroll=scrollY;
+  history.pushState({inApp:true},"",what==="empty"?location.pathname:"#"+what)}
+ show(what)}
+addEventListener("popstate",()=>{if(!$("app").hidden)show(fromAddress())});
+function show(what){
+ const narrow=innerWidth<=760;
  view=what;$("shell").className=what==="empty"?"shell":"shell detail";update=()=>{};
- const back=el("button",{class:"back",textContent:"‹ Alle Zähler",onclick:()=>{open("empty")}});
+ const back=el("button",{class:"back",textContent:"‹ Alle Zähler",onclick:()=>{if(history.state?.inApp)history.back();else{history.replaceState(null,"",location.pathname);show("empty")}}});
  const body=what==="settings"?settings():what==="bulk"?bulk():what==="empty"?[el("div",{class:"card"},el("h2",{textContent:"Wähle einen Zähler"}),el("p",{class:"soft",textContent:"Links steht alles, was der Empfänger hört. Für die Werte brauchst du den Schlüssel vom Messdienst oder der Hausverwaltung."}))]:detail(what);
- $("main").replaceChildren(back,...body);drawList();if(!quiet)scrollTo(0,0)}
-async function busy(button,note,work,done){button.disabled=true;note.hidden=true;try{await work();note.className="good";note.textContent=done;note.hidden=!done;return true}catch(e){note.className="bad";note.textContent=e.message;note.hidden=false;return false}finally{button.disabled=false}}
+ $("main").replaceChildren(back,...body);drawList();
+ // Side by side the list keeps its place; on a narrow screen it is restored when coming back.
+ if(what==="empty")scrollTo(0,listScroll);else if(narrow||scrollY>0)scrollTo(0,0)}
+async function busy(button,note,work,done){
+ const focused=document.activeElement===button;button.disabled=true;note.hidden=true;
+ try{await work();note.className="good";note.textContent=done;note.hidden=!done;return true}catch(e){note.className="bad";note.textContent=e.message;note.hidden=false;return false}
+ finally{button.disabled=false;
+  // Disabling drops the keyboard focus; give it back unless the person has moved on.
+  if(focused&&document.activeElement===document.body)button.focus({preventScroll:true})}}
 const note=()=>el("p",{role:"status",hidden:true});
 
 function detail(id){
- const find=()=>meters.find(m=>m.id===id);let m=find();if(!m)return[el("div",{class:"card"},el("p",{textContent:"Dieses Gerät war länger nicht zu hören."}))];
+ const find=()=>meters.find(m=>m.id===id);let m=find();
+ if(!loaded)return[el("div",{class:"card"},...skeleton("short","tall",""))];
+ if(!m){update=()=>{if(find())show(id)};return[el("div",{class:"card"},el("p",{textContent:"Dieses Gerät war länger nicht zu hören."}))]}
  const save=(b,n,d,t)=>busy(b,n,async()=>{await api("meters/"+id,d);await refresh()},t);
  const title=el("h2"),info=el("p",{class:"soft"}),heard=el("p",{class:"soft"});
  const own=el("input",{type:"checkbox",checked:m.own}),ownNote=note();own.onchange=async()=>{if(!await save(own,ownNote,{own:own.checked},""))own.checked=!own.checked};
@@ -131,9 +169,13 @@ function detail(id){
  const nameForm=el("form",{onsubmit:e=>{e.preventDefault();save(nameButton,nameNote,{name:name.value.trim()},"Gespeichert.")}},el("label",{},el("span",{textContent:"Name"}),el("div",{class:"line"},name,nameButton)),nameNote);
  const values=el("section",{class:"card"});
  const keyState=el("p"),key=el("input",{type:"text",class:"mono",autocomplete:"off",spellcheck:false,"aria-label":"Schlüssel",placeholder:"32 Zeichen aus 0–9 und A–F"}),keyNote=note(),keyButton=el("button",{class:"main",textContent:"Übernehmen"}),remove=el("button",{type:"button",textContent:"Schlüssel entfernen"});
- let sure=false;
- remove.onclick=async()=>{if(!sure){sure=true;remove.textContent="Wirklich entfernen?";return}sure=false;remove.textContent="Schlüssel entfernen";await save(remove,keyNote,{key:""},"")};
- const keyForm=el("form",{class:"line",onsubmit:async e=>{e.preventDefault();const k=key.value.replace(/[\s:-]/g,"").toUpperCase();if(!/^[0-9A-F]{32}$/.test(k)){keyNote.className="bad";keyNote.hidden=false;keyNote.textContent=/[^0-9A-F]/.test(k)?"Erlaubt sind nur 0–9 und A–F.":`Das sind ${k.length} von 32 Zeichen.`;return}if(await save(keyButton,keyNote,{key:k},"")){key.value="";own.checked=true}}},key,keyButton);
+ let asked=0;
+ const cancel=el("button",{type:"button",textContent:"Abbrechen",autofocus:true,onclick:()=>ask.close()});
+ // A double click must not run through the question, so the answer counts only after a moment.
+ const confirmRemove=el("button",{type:"button",class:"danger",textContent:"Schlüssel entfernen",onclick:async()=>{if(performance.now()-asked<600)return;ask.close();remove.focus();await save(remove,keyNote,{key:""},"Schlüssel entfernt.");if(remove.hidden)key.focus()}});
+ const ask=el("dialog",{"aria-label":"Schlüssel entfernen?"},el("h3",{textContent:"Schlüssel entfernen?"}),el("p",{textContent:"Die Werte dieses Zählers werden dann nicht mehr angezeigt und nicht mehr an Home Assistant gesendet. Der Schlüssel lässt sich nicht wieder anzeigen, du müsstest ihn neu eintragen."}),el("div",{class:"line"},cancel,confirmRemove));
+ remove.onclick=()=>{asked=performance.now();ask.showModal()};
+ const keyForm=el("form",{class:"line",onsubmit:async e=>{e.preventDefault();const k=key.value.replace(/[\s:-]/g,"").toUpperCase();if(!/^[0-9A-F]{32}$/.test(k)){keyNote.className="bad";keyNote.hidden=false;keyNote.textContent=/[^0-9A-F]/.test(k)?"Erlaubt sind nur 0–9 und A–F.":`Das sind ${k.length} von 32 Zeichen.`;return}if(await save(keyButton,keyNote,{key:k},"")){key.value="";own.checked=true;if(keyForm.hidden&&[document.body,key,keyButton].includes(document.activeElement))remove.focus()}}},key,keyButton,el("p",{class:"soft",textContent:"Mit dem Schlüssel gilt der Zähler als deiner und wird an Home Assistant gesendet, wenn das eingeschaltet ist."}));
  update=()=>{m=find();if(!m)return;
   title.textContent=titleOf(m);info.textContent=[kindOf(m),m.maker,"Nr. "+m.id].filter(Boolean).join(" · ");
   heard.textContent=m.count?`Zuletzt gehört ${ago(m.age)}, Empfang ${strength(m.signal)[0]}`:"Seit dem Einschalten noch nicht gehört";
@@ -143,29 +185,47 @@ function detail(id){
   const v=m.values;values.hidden=!v;if(v){const r=[];if(v.flow!=null)r.push(["Durchfluss jetzt",num(v.flow,0)+" Liter pro Stunde"]);if(v.month!=null)r.push([`Stand am ${day(v.month_date)}`,`${num(v.month)} ${v.unit}`]);if(v.month!=null&&v.total>=v.month)r.push(["Verbrauch seitdem",`${num(v.total-v.month)} ${v.unit}`]);if(v.state)r.push(["Zustand",v.state]);if(v.meter_time)r.push(["Uhrzeit im Zähler",`${day(v.meter_time)}, ${v.meter_time.slice(11)} Uhr`]);
    values.replaceChildren(el("div",{},el("p",{class:"soft",textContent:"Zählerstand"}),el("p",{class:"big",textContent:v.total!=null?`${num(v.total)} ${v.unit}`:"–"})),el("dl",{},...r.map(([a,b])=>el("div",{},el("dt",{textContent:a}),el("dd",{textContent:b})))))}};
  update();
- return[el("section",{class:"card"},el("div",{},title,info,heard),el("div",{},el("label",{class:"check"},own,"Das ist mein Zähler"),el("p",{class:"soft",textContent:"Nur deine eigenen Zähler gehen an Home Assistant."}),ownNote)),values,el("section",{class:"card"},el("h3",{textContent:"Schlüssel"}),keyState,keyForm,el("div",{},remove),keyNote),el("section",{class:"card"},nameForm)]}
+ return[el("section",{class:"card"},el("div",{},title,info,heard),el("div",{},el("label",{class:"check"},own,"Das ist mein Zähler"),el("p",{class:"soft",textContent:"Nur deine eigenen Zähler gehen an Home Assistant."}),ownNote)),values,el("section",{class:"card"},el("h3",{textContent:"Schlüssel"}),keyState,keyForm,el("div",{},remove),keyNote,ask),el("section",{class:"card"},nameForm)]}
 
-function parseList(text){const out={};for(const line of text.split(/\r?\n/)){const k=line.match(/(?:^|[^0-9a-f])([0-9a-f]{32})(?![0-9a-f])/i)||line.match(/(?:^|[^0-9a-f])([0-9a-f]{2}(?:[ :-][0-9a-f]{2}){15})(?![ :-]?[0-9a-f])/i);if(!k)continue;const n=line.replace(k[1]," ").match(/\d{8,}/);if(n)out[n[0].slice(-8)]=k[1].replace(/[ :-]/g,"").toUpperCase()}return out}
+// Every line that gives no number and key is reported, except blank lines and a column heading.
+function parseList(text){const found={},lines=[],unread=[],clashes=new Set();text.split(/\r?\n/).forEach((line,i)=>{const k=line.match(/(?:^|[^0-9a-f])([0-9a-f]{32})(?![0-9a-f])/i)||line.match(/(?:^|[^0-9a-f])([0-9a-f]{2}(?:[ :-][0-9a-f]{2}){15})(?![ :-]?[0-9a-f])/i),n=k&&line.replace(k[1]," ").match(/\d{8,}/);if(n){const id=n[0].slice(-8),key=k[1].replace(/[ :-]/g,"").toUpperCase();if(found[id]&&found[id]!==key)clashes.add(id);found[id]=key;lines.push({id,index:i})}else if(line.trim()&&(/\d/.test(line)||!/schl(ü|ue)ssel|nummer|key|aes/i.test(line)))unread.push({number:i+1,line})});return{found,lines,unread,clashes:[...clashes]}}
 function bulk(){
- const text=el("textarea",{spellcheck:false,autocomplete:"off","aria-label":"Liste der Schlüssel"}),count=el("p",{class:"soft",textContent:"Noch nichts erkannt"}),n=note(),b=el("button",{class:"main",textContent:"Übernehmen",disabled:true}),file=el("input",{type:"file",accept:".csv,.txt",hidden:true});
- const check=()=>{const c=Object.keys(parseList(text.value)).length;count.textContent=c?`${c} Zähler erkannt`:"Noch nichts erkannt";b.disabled=!c};text.oninput=check;
- file.onchange=async()=>{if(file.files[0]){text.value=await file.files[0].text();check()}};
- b.onclick=async()=>{const l=Object.entries(parseList(text.value));if(await busy(b,n,async()=>{for(const[id,key]of l)await api("meters/"+id,{key});await refresh()},`${l.length} Schlüssel gespeichert.`)){text.value="";file.value="";check()}};
- return[el("section",{class:"card"},el("h2",{textContent:"Mehrere Schlüssel eintragen"}),el("p",{class:"soft",textContent:"Eine Zeile je Zähler, mit Zählernummer und Schlüssel. Du kannst auch die Datei vom Messdienst wählen."}),text,count,el("div",{class:"line"},b,el("button",{textContent:"Datei wählen",onclick:()=>file.click()}),file),n)]}
+ const text=el("textarea",{spellcheck:false,autocomplete:"off","aria-label":"Liste der Schlüssel"}),count=el("p",{class:"soft",role:"status"}),problems=el("div",{class:"bad",hidden:true}),replace=el("p",{class:"bad",hidden:true}),twice=el("p",{class:"bad",hidden:true}),n=note(),b=el("button",{class:"main"}),file=el("input",{type:"file",accept:".csv,.txt",hidden:true});
+ const check=()=>{const{found,unread,clashes}=parseList(text.value),ids=Object.keys(found),known=ids.filter(id=>meters.some(m=>m.id===id&&m.key!=="none"));
+  count.textContent=ids.length?`${ids.length} Zähler erkannt`:"Noch nichts erkannt";b.disabled=!ids.length;
+  problems.hidden=!unread.length;problems.replaceChildren(el("p",{textContent:"Nicht erkannt. Jede Zeile braucht eine Zählernummer und einen Schlüssel mit 32 Zeichen:"}),...unread.map(u=>el("p",{class:"mono",textContent:`Zeile ${u.number}: ${u.line}`})));
+  replace.hidden=!known.length;replace.textContent=`Für ${known.join(", ")} ist schon ein Schlüssel gespeichert. Er wird ersetzt.`;
+  twice.hidden=!clashes.length;twice.textContent=`${clashes.join(", ")} steht mit verschiedenen Schlüsseln in der Liste. Es gilt der letzte.`;
+  b.textContent=known.length?"Ersetzen und übernehmen":"Übernehmen"};
+ text.oninput=()=>{n.hidden=true;check()};check();
+ file.onchange=async()=>{if(file.files[0]){text.value=await file.files[0].text();n.hidden=true;check()}};
+ b.onclick=async()=>{const{found,lines,unread}=parseList(text.value),all=Object.entries(found),saved=new Set(),entered=text.value.split(/\r?\n/);
+  const ok=await busy(b,n,async()=>{for(const[id,key]of all){await api("meters/"+id,{key});saved.add(id)}},"");
+  // What was not taken over stays in the field.
+  const keep=new Set([...unread.map(u=>u.number-1),...lines.filter(l=>!saved.has(l.id)).map(l=>l.index)]);
+  text.value=saved.size?entered.filter((_,i)=>keep.has(i)).join("\n"):text.value;
+  const summary=`${saved.size} Schlüssel gespeichert.`+(unread.length?" Die nicht erkannten Zeilen stehen noch im Feld.":"");
+  if(ok){n.className="good";n.textContent=summary}else if(saved.size)n.textContent=`${summary} Danach: ${n.textContent} Der Rest steht noch im Feld.`;
+  n.hidden=false;file.value="";await refresh();check();if(document.activeElement===document.body||(document.activeElement===b&&b.disabled))text.focus({preventScroll:true})};
+ return[el("section",{class:"card"},el("h2",{textContent:"Mehrere Schlüssel eintragen"}),el("p",{class:"soft",textContent:"Eine Zeile je Zähler, mit Zählernummer und Schlüssel. Du kannst auch die Datei vom Messdienst wählen."}),el("p",{textContent:"Jeder Zähler mit Schlüssel gilt danach als deiner und wird an Home Assistant gesendet, wenn das eingeschaltet ist. Trag nur eigene Zähler ein."}),text,count,problems,twice,replace,el("div",{class:"line"},b,el("button",{textContent:"Datei wählen",onclick:()=>file.click()}),file),n)]}
 
 function settings(){
- const state=el("p",{class:"soft",textContent:"Wird geladen …"}),form=el("form",{class:"card",hidden:true}),n=note(),b=el("button",{class:"main",textContent:"Speichern"});
+ // Loading and error messages sit outside the form, which only shows once the settings are there.
+ const state=el("p",{class:"soft",role:"status"}),placeholder=el("div",{role:"status","aria-label":"Wird geladen",style:"display:grid;gap:14px"},...skeleton("short","tall","tall")),retry=el("button",{type:"button",textContent:"Erneut versuchen",hidden:true}),form=el("form",{hidden:true,style:"display:grid;gap:14px"}),n=note(),b=el("button",{class:"main",textContent:"Speichern"});
  const on=el("input",{type:"checkbox"}),tls=el("input",{type:"checkbox"}),host=el("input",{type:"text",autocomplete:"off",placeholder:"z. B. homeassistant.local"}),port=el("input",{type:"number",min:1,max:65535}),user=el("input",{type:"text",autocomplete:"off"}),pass=el("input",{type:"password",autocomplete:"new-password"}),ca=el("textarea",{spellcheck:false,placeholder:"-----BEGIN CERTIFICATE-----"});
  const caBox=el("label",{},el("span",{textContent:"Eigenes Zertifikat (CA)"}),ca,el("p",{class:"soft",textContent:"Nur nötig, wenn der Server ein selbst erstelltes Zertifikat nutzt."}));
  const rest=el("div",{style:"display:grid;gap:14px"},el("div",{class:"two"},el("label",{},el("span",{textContent:"Adresse des MQTT-Servers"}),host),el("label",{},el("span",{textContent:"Port"}),port)),el("label",{},el("span",{textContent:"Benutzername"}),user),el("label",{},el("span",{textContent:"Passwort"}),pass),el("label",{class:"check"},tls,"Verschlüsselt übertragen (empfohlen)"),caBox);
  const show=()=>{rest.hidden=!on.checked;caBox.hidden=!tls.checked};on.onchange=show;tls.onchange=()=>{if(port.value==="8883"&&!tls.checked)port.value=1883;else if(port.value==="1883"&&tls.checked)port.value=8883;show()};
  const status=d=>{state.textContent=!d.enabled?"Ausgeschaltet":d.connected?"Verbunden":d.problem||"Verbindung wird aufgebaut …";state.className=!d.enabled?"soft":d.connected?"good":d.problem?"bad":"soft"};
- const load=async first=>{try{const d=await api("mqtt");status(d);pass.placeholder=d.has_password?"Gespeichert. Leer lassen, um es zu behalten":"";if(first){on.checked=d.enabled;tls.checked=d.tls;host.value=d.host;port.value=d.port;user.value=d.user;ca.value=d.ca;show();form.hidden=false}}catch(e){state.textContent=e.message;state.className="bad"}};
+ let filled=false;
+ const load=async()=>{try{const d=await api("mqtt");status(d);placeholder.hidden=retry.hidden=true;pass.placeholder=d.has_password?"Gespeichert. Leer lassen, um es zu behalten":"";if(!filled){filled=true;on.checked=d.enabled;tls.checked=d.tls;host.value=d.host;port.value=d.port;user.value=d.user;ca.value=d.ca;show();form.hidden=false;if(document.activeElement===retry)on.focus()}}
+  catch(e){placeholder.hidden=true;state.textContent=(filled?"":"Die Einstellungen konnten nicht geladen werden. ")+e.message;state.className="bad";retry.hidden=filled}};
+ retry.onclick=async()=>{const held=document.activeElement===retry;await busy(retry,note(),load,"");if(held&&filled&&[document.body,retry].includes(document.activeElement))on.focus()};
  form.onsubmit=async e=>{e.preventDefault();const d={enabled:on.checked,tls:tls.checked,host:host.value.trim(),port:Number(port.value),user:user.value.trim(),ca:ca.value.trim()};if(pass.value)d.password=pass.value;if(await busy(b,n,()=>api("mqtt",d),"Gespeichert.")){pass.value="";load()}};
- form.append(el("div",{},el("h2",{textContent:"Home Assistant"}),state),el("label",{class:"check"},on,"Meine Zähler an Home Assistant senden"),rest,el("div",{},b),n);
- const old=el("input",{type:"password",autocomplete:"current-password",required:true}),fresh=el("input",{type:"password",autocomplete:"new-password",required:true,minLength:8}),pn=note(),pb=el("button",{textContent:"Passwort ändern"});
- const pf=el("form",{class:"card",onsubmit:async e=>{e.preventDefault();if(await busy(pb,pn,()=>api("password",{old:old.value,password:fresh.value}),"Geändert. Andere Geräte müssen sich neu anmelden."))old.value=fresh.value=""}},el("h2",{textContent:"Passwort"}),el("label",{},el("span",{textContent:"Bisheriges Passwort"}),old),el("label",{},el("span",{textContent:"Neues Passwort (mindestens 8 Zeichen)"}),fresh),el("div",{},pb),pn);
- update=()=>load(false);load(true);return[form,pf]}
+ form.append(el("label",{class:"check"},on,"Meine Zähler an Home Assistant senden"),rest,el("div",{},b),n);
+ const old=el("input",{type:"password",autocomplete:"current-password",required:true}),fresh=el("input",{type:"password",autocomplete:"new-password",required:true,minLength:8}),again=el("input",{type:"password",autocomplete:"new-password",required:true}),pn=note(),pb=el("button",{textContent:"Passwort ändern"});
+ const pf=el("form",{class:"card",onsubmit:async e=>{e.preventDefault();if(fresh.value!==again.value){pn.className="bad";pn.textContent="Die beiden neuen Passwörter sind verschieden.";pn.hidden=false;return}if(await busy(pb,pn,()=>api("password",{old:old.value,password:fresh.value}),"Geändert. Andere Geräte müssen sich neu anmelden."))old.value=fresh.value=again.value=""}},el("h2",{textContent:"Passwort"}),el("label",{},el("span",{textContent:"Bisheriges Passwort"}),old),el("label",{},el("span",{textContent:"Neues Passwort (mindestens 8 Zeichen)"}),fresh),el("label",{},el("span",{textContent:"Neues Passwort wiederholen"}),again),el("div",{},pb),pn,el("p",{class:"soft",textContent:FORGOT}));
+ update=load;load();return[el("section",{class:"card"},el("div",{},el("h2",{textContent:"Home Assistant"}),state),placeholder,el("div",{},retry),form),pf]}
 start();
 </script>
 </body>

@@ -8,6 +8,8 @@ pub mod frame;
 pub mod home_assistant;
 pub mod meters;
 pub mod mqtt;
+#[cfg(test)]
+mod preview;
 pub mod storage;
 
 use std::sync::{Mutex, MutexGuard, PoisonError};

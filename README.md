@@ -78,6 +78,8 @@ Please report security problems privately under *Security → Report a vulnerabi
   runs and tests on any computer: `cd core && cargo test`
 - `firmware/`: connects the logic with the board, based on ESP-IDF
 - `web/page.html`: the web page, one file without dependencies
+- `web/e2e/`: browser tests of the page against the real API with invented meters, and pictures of every view:
+  `cd web/e2e && npm ci && npx playwright install chromium && npm test`
 
 `--features test-storage` uses a separate storage area, so tests on the board leave the real settings alone.
 `--features erase-test-storage` empties that area at every start.
