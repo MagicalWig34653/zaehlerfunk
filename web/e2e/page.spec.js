@@ -80,7 +80,7 @@ test("6, 7: the bulk entry names unread lines, keeps them and warns before repla
 test("6: lines that could not be saved stay in the field", async ({ page }) => {
   await openView(page, "bulk");
   await page.route("**/api/meters/99999902", (route) => route.abort());
-  await bulkField(page).fill(`99999903 ${KEY}\n99999902 ${KEY}`);
+  await bulkField(page).fill(`99999900 ${KEY}\n99999902 ${KEY}`);
   await page.getByRole("button", { name: "Übernehmen" }).click();
   await expect(page.locator("main")).toContainText("Der Empfänger antwortet nicht.");
   await expect(bulkField(page)).toHaveValue(`99999902 ${KEY}`);
